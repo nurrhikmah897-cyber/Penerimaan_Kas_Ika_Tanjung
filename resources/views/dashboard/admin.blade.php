@@ -90,7 +90,7 @@
                                 Rp0
                             @endif
                         </div>
-                        <div class="mx-auto" style="width:36px;border-radius:6px 6px 0 0;background:#116B45;height:{{ max(4, round($hari['total'] / $maksKas * 78)) }}px"></div>
+                        <div class="mx-auto" style="width:36px;border-radius:6px;background:#116B45;height:{{ max(4, round($hari['total'] / $maksKas * 78)) }}px"></div>
                         <div class="small mt-2">{{ $hari['label'] }}</div>
                     </div>
                 @endforeach
