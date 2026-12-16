@@ -78,7 +78,7 @@
                 <h2 class="fs-6 fw-semibold mb-0">Kas Masuk 7 Hari Terakhir</h2>
                 <span class="small text-muted">Total: Rp{{ number_format($totalKas7Hari, 0, ',', '.') }}</span>
             </div>
-            <div class="d-flex align-items-end justify-content-around" style="height:150px">
+            <div class="d-flex align-items-end justify-content-around" style="height:140px">
                 @foreach ($kas7Hari as $hari)
                     <div class="text-center">
                         <div class="small text-muted mb-1">
@@ -90,7 +90,7 @@
                                 Rp0
                             @endif
                         </div>
-                        <div class="mx-auto" style="width:38px;border-radius:5px 5px 0 0;background:#116B45;height:{{ max(4, round($hari['total'] / $maksKas * 95)) }}px"></div>
+                        <div class="mx-auto" style="width:36px;border-radius:6px 6px 0 0;background:#116B45;height:{{ max(4, round($hari['total'] / $maksKas * 78)) }}px"></div>
                         <div class="small mt-2">{{ $hari['label'] }}</div>
                     </div>
                 @endforeach

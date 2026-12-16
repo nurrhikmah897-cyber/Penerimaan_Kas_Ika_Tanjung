@@ -9,17 +9,17 @@
     <style>
         * { box-sizing: border-box; }
         body { margin: 0; font-family: 'Plus Jakarta Sans', Arial, sans-serif; background: #F7F5F0; color: #222; font-size: 14px; }
-        a { color: #1F6B4A; text-decoration: none; }
+        a { color: #116B45; text-decoration: none; }
         .sidebar { position: fixed; left: 0; top: 0; bottom: 0; width: 240px; background: #fff; border-right: 1px solid #E3E0D8; padding: 20px 16px; }
-        .sidebar .toko { font-size: 17px; font-weight: 700; color: #1F6B4A; }
+        .sidebar .toko { font-size: 15px; font-weight: 700; color: #222; }
         .sidebar .sub { color: #777; font-size: 12px; margin: 2px 0 24px; }
         .sidebar a.menu { display: block; padding: 9px 10px; border-radius: 6px; color: #333; margin-bottom: 2px; }
-        .sidebar a.menu.aktif { background: #EAF2ED; color: #1F6B4A; font-weight: 600; }
+        .sidebar a.menu.aktif { background: #116B45; color: #fff; font-weight: 600; }
         .konten { margin-left: 240px; padding: 0 28px 32px; }
         .header { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; border-bottom: 1px solid #E3E0D8; margin-bottom: 22px; }
         .header h1 { font-size: 21px; margin: 0; font-weight: 600; }
         .pengguna { color: #555; }
-        button.keluar, button.utama { background: #1F6B4A; color: #fff; border: 0; border-radius: 6px; padding: 8px 16px; cursor: pointer; font: inherit; }
+        button.keluar, button.utama { background: #116B45; color: #fff; border: 0; border-radius: 6px; padding: 8px 16px; cursor: pointer; font: inherit; }
         button.keluar { background: #fff; color: #333; border: 1px solid #E3E0D8; margin-left: 12px; }
         .ringkasan { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 22px; }
         .kotak { background: #fff; border: 1px solid #E3E0D8; border-radius: 8px; padding: 16px; }
@@ -42,7 +42,7 @@
         .filter input, .filter select, .form input, .form select, .form textarea { padding: 9px 11px; border: 1px solid #D8D4CA; border-radius: 6px; font: inherit; background: #fff; }
         .form label { display: block; margin: 14px 0 6px; font-weight: 500; }
         .form input, .form select, .form textarea { width: 100%; }
-        .tombol { display: inline-block; background: #1F6B4A; color: #fff; border: 0; border-radius: 6px; padding: 9px 16px; cursor: pointer; font: inherit; font-weight: 600; }
+        .tombol { display: inline-block; background: #116B45; color: #fff; border: 0; border-radius: 6px; padding: 9px 16px; cursor: pointer; font: inherit; font-weight: 600; }
         .tombol.putih { background: #fff; color: #333; border: 1px solid #E3E0D8; font-weight: 400; }
         .tombol.merah { background: #fff; color: #9C3A2B; border: 1px solid #E3B7AE; font-weight: 400; padding: 5px 10px; }
         .baris-atas { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
