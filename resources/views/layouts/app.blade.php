@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('judul', 'Dashboard') - Penerimaan Kas Ika Tanjung</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         * { box-sizing: border-box; }
@@ -54,13 +55,16 @@
 <body>
     <aside class="sidebar">
         <div class="toko">Toko Ika Tanjung</div>
-        <div class="sub">Sistem Penerimaan Kas</div>
+        <div class="sub">Desa Tanjung, Bajuin</div>
         @php $role = auth()->user()->role; @endphp
         <a class="menu {{ request()->routeIs($role.'.dashboard') ? 'aktif' : '' }}" href="{{ route($role.'.dashboard') }}">Dashboard</a>
         @if ($role === 'admin')
             <a class="menu" href="#">Data Pengguna</a>
-            <a class="menu" href="#">Knowledge Base</a>
-            <a class="menu" href="#">Data Transaksi</a>
+            <div style="color:#888;font-size:12px;margin:16px 10px 6px">Knowledge Base</div>
+            <a class="menu" href="#" style="padding-left:22px">Fakta</a>
+            <a class="menu" href="#" style="padding-left:22px">Rule IF-THEN</a>
+            <a class="menu" href="#" style="padding-left:22px">Hasil Akhir</a>
+            <a class="menu" href="#" style="margin-top:10px">Data Transaksi</a>
         @elseif ($role === 'kasir')
             <a class="menu {{ request()->routeIs('kasir.transactions.index') ? 'aktif' : '' }}" href="{{ route('kasir.transactions.index') }}">Data Transaksi</a>
             <a class="menu {{ request()->routeIs('kasir.transactions.create') ? 'aktif' : '' }}" href="{{ route('kasir.transactions.create') }}">Tambah Transaksi</a>
@@ -70,13 +74,14 @@
             <a class="menu" href="#">Laporan Penerimaan Kas</a>
             <a class="menu" href="#">Notifikasi WhatsApp</a>
         @endif
+        <div style="position:absolute;bottom:18px;left:16px;color:#888;font-size:12px">Kab. Tanah Laut, Kalsel</div>
     </aside>
 
     <main class="konten">
         <div class="header">
             <h1>@yield('judul', 'Dashboard')</h1>
             <div>
-                <span class="pengguna">{{ auth()->user()->name }} ({{ ucfirst(auth()->user()->role) }})</span>
+                <span class="pengguna">{{ auth()->user()->name }} <span class="badge" style="background:#F1EFE9;color:#555;border:1px solid #E3E0D8">{{ ucfirst(auth()->user()->role) }}</span></span>
                 <form method="POST" action="{{ route('logout') }}" style="display:inline">
                     @csrf
                     <button class="keluar" type="submit">Keluar</button>
@@ -96,5 +101,6 @@
 
         @yield('isi')
     </main>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

@@ -34,6 +34,8 @@ class DashboardController extends Controller
                 'Hasil Akhir' => Conclusion::count(),
             ],
             'penggunaTerakhir' => User::latest()->take(5)->get(),
+            'ruleTerakhir' => Rule::with('conclusion')->latest('updated_at')->take(5)->get(),
+            'kas7Hari' => $this->kas7Hari(),
         ]);
     }
 
@@ -51,6 +53,23 @@ class DashboardController extends Controller
             'ringkasan' => $this->ringkasanKas(),
             'transaksiTerbaru' => $this->transaksiTerbaru(),
         ]);
+    }
+
+    private function kas7Hari(): array
+    {
+        $namaHari = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
+        $hari = [];
+
+        for ($i = 6; $i >= 0; $i--) {
+            $tanggal = today()->subDays($i);
+            $hari[] = [
+                'label' => $namaHari[$tanggal->dayOfWeek],
+                'total' => (float) Payment::whereDate('tanggal_pembayaran', $tanggal)
+                    ->sum('jumlah_pembayaran'),
+            ];
+        }
+
+        return $hari;
     }
 
     private function ringkasanKas(): array
