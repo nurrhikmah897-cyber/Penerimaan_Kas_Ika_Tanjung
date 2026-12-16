@@ -35,6 +35,20 @@
         .badge.pembayaran_sebagian { background: #FBF0D3; color: #8A6414; }
         .badge.belum_bayar { background: #F8E3DE; color: #9C3A2B; }
         .kosong { color: #888; padding: 14px 0; }
+        .sukses { background: #E2F0E7; color: #1F6B4A; border-radius: 6px; padding: 10px 12px; margin-bottom: 16px; }
+        .error { background: #F8E3DE; color: #9C3A2B; border-radius: 6px; padding: 10px 12px; margin-bottom: 16px; }
+        .filter { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+        .filter input, .filter select, .form input, .form select, .form textarea { padding: 9px 11px; border: 1px solid #D8D4CA; border-radius: 6px; font: inherit; background: #fff; }
+        .form label { display: block; margin: 14px 0 6px; font-weight: 500; }
+        .form input, .form select, .form textarea { width: 100%; }
+        .tombol { display: inline-block; background: #1F6B4A; color: #fff; border: 0; border-radius: 6px; padding: 9px 16px; cursor: pointer; font: inherit; font-weight: 600; }
+        .tombol.putih { background: #fff; color: #333; border: 1px solid #E3E0D8; font-weight: 400; }
+        .tombol.merah { background: #fff; color: #9C3A2B; border: 1px solid #E3B7AE; font-weight: 400; padding: 5px 10px; }
+        .baris-atas { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+        .dua-kolom { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; align-items: start; }
+        .detail td:first-child { color: #777; width: 180px; }
+        .radio label { display: inline-block; margin-right: 16px; font-weight: 400; }
+        .radio input { width: auto; }
     </style>
 </head>
 <body>
@@ -42,15 +56,15 @@
         <div class="toko">Toko Ika Tanjung</div>
         <div class="sub">Sistem Penerimaan Kas</div>
         @php $role = auth()->user()->role; @endphp
-        <a class="menu aktif" href="{{ route($role.'.dashboard') }}">Dashboard</a>
+        <a class="menu {{ request()->routeIs($role.'.dashboard') ? 'aktif' : '' }}" href="{{ route($role.'.dashboard') }}">Dashboard</a>
         @if ($role === 'admin')
             <a class="menu" href="#">Data Pengguna</a>
             <a class="menu" href="#">Knowledge Base</a>
             <a class="menu" href="#">Data Transaksi</a>
         @elseif ($role === 'kasir')
-            <a class="menu" href="#">Data Transaksi</a>
-            <a class="menu" href="#">Tambah Transaksi</a>
-            <a class="menu" href="#">Riwayat Pembayaran</a>
+            <a class="menu {{ request()->routeIs('kasir.transactions.index') ? 'aktif' : '' }}" href="{{ route('kasir.transactions.index') }}">Data Transaksi</a>
+            <a class="menu {{ request()->routeIs('kasir.transactions.create') ? 'aktif' : '' }}" href="{{ route('kasir.transactions.create') }}">Tambah Transaksi</a>
+            <a class="menu {{ request()->routeIs('kasir.payments.index') ? 'aktif' : '' }}" href="{{ route('kasir.payments.index') }}">Riwayat Pembayaran</a>
         @else
             <a class="menu" href="#">Data Transaksi</a>
             <a class="menu" href="#">Laporan Penerimaan Kas</a>
@@ -69,6 +83,16 @@
                 </form>
             </div>
         </div>
+
+        @if (session('sukses'))
+            <div class="sukses">{{ session('sukses') }}</div>
+        @endif
+        @if (session('error'))
+            <div class="error">{{ session('error') }}</div>
+        @endif
+        @if ($errors->any())
+            <div class="error">{{ $errors->first() }}</div>
+        @endif
 
         @yield('isi')
     </main>

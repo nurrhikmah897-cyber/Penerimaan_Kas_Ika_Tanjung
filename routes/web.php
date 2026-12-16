@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\Kasir\PaymentController;
+use App\Http\Controllers\Kasir\TransactionController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -26,6 +28,10 @@ Route::middleware('auth')->group(function () {
 
     Route::middleware('role:kasir')->group(function () {
         Route::get('/kasir/dashboard', [DashboardController::class, 'kasir'])->name('kasir.dashboard');
+        Route::resource('/kasir/transactions', TransactionController::class)->names('kasir.transactions');
+        Route::post('/kasir/transactions/{transaction}/payments', [TransactionController::class, 'storePayment'])
+            ->name('kasir.transactions.payments.store');
+        Route::get('/kasir/payments', [PaymentController::class, 'index'])->name('kasir.payments.index');
     });
 
     Route::middleware('role:pemilik')->group(function () {
