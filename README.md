@@ -1,58 +1,50 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Penerimaan Kas Ika Tanjung
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Sistem penerimaan kas berbasis website untuk Toko Ika Tanjung, Desa Tanjung,
+Bajuin, Tanah Laut. Sistem mencatat transaksi dan pembayaran, menentukan
+kondisi pembayaran dengan metode Forward Chaining, dan mengirim notifikasi
+WhatsApp kepada Pemilik.
 
-## About Laravel
+## Pengguna
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- **Admin** — mengelola pengguna dan Knowledge Base (fakta, rule IF-THEN,
+  hasil akhir).
+- **Kasir** — mencatat transaksi, pembayaran awal, dan pembayaran lanjutan.
+- **Pemilik** — memantau transaksi, laporan penerimaan kas, dan notifikasi
+  WhatsApp.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Metode pembayaran
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Tunai, transfer, QRIS, dan pembayaran sebagian/bertahap.
 
-## Learning Laravel
+Kondisi pembayaran yang dihasilkan Forward Chaining: Belum Bayar,
+Pembayaran Sebagian, Lunas, termasuk kesimpulan berkode P1-P12 dari
+rule R1-R12. Rinciannya ada di `docs/FORWARD-CHAINING.md`.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Teknologi rencana
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- Laravel (PHP 8.3)
+- MySQL
+- Blade untuk tampilan
+- Fonnte untuk notifikasi WhatsApp ke Pemilik
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+## Status
 
-## Agentic Development
+Struktur awal projek. Folder dan dokumen rancangan sudah disiapkan;
+aplikasi Laravel-nya belum dibuat, jadi projek ini belum bisa dijalankan.
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+Urutan pengerjaan berikutnya:
 
-```bash
-composer require laravel/boost --dev
+1. Membuat aplikasi Laravel di folder ini.
+2. Membuat migration dan model sesuai `docs/DATABASE.md`.
+3. Membuat login dan pembatasan akses berdasarkan role.
+4. Membuat halaman kasir, admin, lalu pemilik.
+5. Menghubungkan Forward Chaining dan notifikasi WhatsApp.
 
-php artisan boost:install
-```
+## Dokumen
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+- `docs/STRUKTUR-PROJEK.md` — susunan folder dan pembagian halaman.
+- `docs/DATABASE.md` — rancangan tabel dan relasi.
+- `docs/FORWARD-CHAINING.md` — fakta F1-F12, kondisi sementara G1-G5,
+  rule R1-R12, dan hasil akhir P1-P12.
+- `docs/ROUTES.md` — rencana alamat halaman berdasarkan role.
