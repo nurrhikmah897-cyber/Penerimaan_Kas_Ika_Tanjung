@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\Admin\KnowledgeBaseController;
+use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Kasir\PaymentController;
@@ -24,6 +26,25 @@ Route::middleware('auth')->group(function () {
 
     Route::middleware('role:admin')->group(function () {
         Route::get('/admin/dashboard', [DashboardController::class, 'admin'])->name('admin.dashboard');
+        Route::resource('/admin/users', UserController::class)
+            ->names('admin.users')
+            ->except(['show']);
+        Route::get('/admin/knowledge-base/fakta', [KnowledgeBaseController::class, 'facts'])
+            ->name('admin.knowledge-base.facts');
+        Route::get('/admin/knowledge-base/hasil-akhir', [KnowledgeBaseController::class, 'conclusions'])
+            ->name('admin.knowledge-base.conclusions');
+        Route::get('/admin/knowledge-base/rule', [KnowledgeBaseController::class, 'rules'])
+            ->name('admin.knowledge-base.rules');
+        Route::get('/admin/knowledge-base/rule/tambah', [KnowledgeBaseController::class, 'createRule'])
+            ->name('admin.knowledge-base.rules.create');
+        Route::post('/admin/knowledge-base/rule', [KnowledgeBaseController::class, 'storeRule'])
+            ->name('admin.knowledge-base.rules.store');
+        Route::get('/admin/knowledge-base/rule/{rule}/ubah', [KnowledgeBaseController::class, 'editRule'])
+            ->name('admin.knowledge-base.rules.edit');
+        Route::put('/admin/knowledge-base/rule/{rule}', [KnowledgeBaseController::class, 'updateRule'])
+            ->name('admin.knowledge-base.rules.update');
+        Route::delete('/admin/knowledge-base/rule/{rule}', [KnowledgeBaseController::class, 'destroyRule'])
+            ->name('admin.knowledge-base.rules.destroy');
     });
 
     Route::middleware('role:kasir')->group(function () {

@@ -22,7 +22,7 @@
                 <div class="card-body">
                     <div class="d-flex justify-content-between align-items-center mb-3">
                         <h2 class="fs-6 fw-semibold mb-0">Pengguna Terakhir</h2>
-                        <a href="#" class="small">Kelola</a>
+                        <a href="{{ route('admin.users.index') }}" class="small">Kelola</a>
                     </div>
                     <table class="table table-sm align-middle mb-0">
                         <thead>
@@ -49,7 +49,7 @@
                 <div class="card-body">
                     <div class="d-flex justify-content-between align-items-center mb-3">
                         <h2 class="fs-6 fw-semibold mb-0">Rule Terakhir Diubah</h2>
-                        <a href="#" class="small">Lihat Semua</a>
+                        <a href="{{ route('admin.knowledge-base.rules') }}" class="small">Lihat Semua</a>
                     </div>
                     <table class="table table-sm align-middle mb-0">
                         <tbody>

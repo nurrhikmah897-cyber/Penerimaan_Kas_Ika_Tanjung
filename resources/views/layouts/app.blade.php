@@ -63,11 +63,11 @@
             <a class="menu {{ request()->routeIs($role.'.dashboard') ? 'aktif' : '' }}" href="{{ route($role.'.dashboard') }}">Dashboard</a>
         @endif
         @if ($role === 'admin')
-            <a class="menu" href="#">Data Pengguna</a>
+            <a class="menu {{ request()->routeIs('admin.users.*') ? 'aktif' : '' }}" href="{{ route('admin.users.index') }}">Data Pengguna</a>
             <div style="color:#888;font-size:12px;margin:16px 10px 6px">Knowledge Base</div>
-            <a class="menu" href="#" style="padding-left:22px">Fakta</a>
-            <a class="menu" href="#" style="padding-left:22px">Rule IF-THEN</a>
-            <a class="menu" href="#" style="padding-left:22px">Hasil Akhir</a>
+            <a class="menu {{ request()->routeIs('admin.knowledge-base.facts') ? 'aktif' : '' }}" href="{{ route('admin.knowledge-base.facts') }}" style="padding-left:22px">Fakta</a>
+            <a class="menu {{ request()->routeIs('admin.knowledge-base.rules*') ? 'aktif' : '' }}" href="{{ route('admin.knowledge-base.rules') }}" style="padding-left:22px">Rule IF-THEN</a>
+            <a class="menu {{ request()->routeIs('admin.knowledge-base.conclusions') ? 'aktif' : '' }}" href="{{ route('admin.knowledge-base.conclusions') }}" style="padding-left:22px">Hasil Akhir</a>
             <a class="menu" href="#" style="margin-top:10px">Data Transaksi</a>
         @elseif ($role === 'kasir')
             <a class="menu {{ request()->routeIs('kasir.dashboard') ? 'aktif' : '' }}" href="{{ route('kasir.dashboard') }}">Transaksi &amp; Pembayaran</a>
