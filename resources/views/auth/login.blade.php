@@ -29,15 +29,16 @@
         @media (max-width: 767.98px) {
             body { height: 100dvh; overflow: hidden; }
             .container-fluid, .row { height: 100dvh; }
-            .panel-kiri { height: auto; padding: 16px 20px 14px; }
-            .panel-kiri .atas, .panel-kiri .bawah { font-size: 11px; }
-            .panel-kiri .kotak-logo { margin-top: 10px !important; padding: 6px 10px !important; }
-            .panel-kiri .kotak-logo img { width: 120px !important; }
-            .panel-kiri .tengah { margin: 10px 0 8px; }
-            .panel-kiri .kecil { font-size: 12px; margin-bottom: 2px; }
-            .panel-kiri h1 { font-size: 20px; margin-bottom: 6px; }
-            .panel-kiri p { font-size: 12px; line-height: 1.5; margin-bottom: 0; }
-            .panel-kanan { height: auto; flex: 1; padding: 14px 16px; align-items: flex-start; }
+            .panel-kiri { height: auto; flex: 0 0 auto; padding: 22px 22px 20px; justify-content: flex-start; }
+            .panel-kiri .atas, .panel-kiri .bawah { font-size: 12px; }
+            .panel-kiri .bawah { margin-top: 18px; }
+            .panel-kiri .kotak-logo { margin-top: 18px !important; padding: 8px 12px !important; }
+            .panel-kiri .kotak-logo img { width: 140px !important; }
+            .panel-kiri .tengah { margin: 20px 0 0; }
+            .panel-kiri .kecil { font-size: 13px; margin-bottom: 6px; }
+            .panel-kiri h1 { font-size: 22px; margin-bottom: 10px; }
+            .panel-kiri p { font-size: 13px; line-height: 1.65; margin-bottom: 0; }
+            .panel-kanan { height: auto; flex: 1 1 auto; padding: 20px 16px; align-items: center; }
             .kartu-login .card-body { padding: 22px; }
             .kartu-login h2 { margin-bottom: 16px; }
             .form-control { font-size: 16px; }
