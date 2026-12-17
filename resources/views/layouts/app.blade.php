@@ -51,10 +51,73 @@
         .detail td:first-child { color: #777; width: 180px; }
         .radio label { display: inline-block; margin-right: 16px; font-weight: 400; }
         .radio input { width: auto; }
+
+        .topbar-mobile { display: none; }
+        .overlay { display: none; }
+        img { max-width: 100%; }
+        .table-responsive { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+        .panel, .card { overflow-x: auto; }
+        @media (max-width: 991.98px) {
+            .ringkasan { grid-template-columns: repeat(2, 1fr); }
+            .dua-kolom { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 767.98px) {
+            body { font-size: 14px; }
+            .topbar-mobile {
+                display: flex; align-items: center; gap: 12px;
+                position: sticky; top: 0; z-index: 1030;
+                background: #fff; border-bottom: 1px solid #E3E0D8;
+                padding: 10px 16px;
+            }
+            .topbar-mobile img { width: 96px; height: auto; }
+            .topbar-mobile .nama-toko { font-weight: 700; font-size: 14px; }
+            .tombol-menu {
+                margin-left: auto; background: #116B45; color: #fff; border: 0;
+                border-radius: 6px; padding: 8px 14px; font: inherit; font-weight: 600; cursor: pointer;
+            }
+            .sidebar {
+                width: 260px; max-width: 82vw; z-index: 1040;
+                transform: translateX(-100%); transition: transform .25s ease;
+                overflow-y: auto; box-shadow: 2px 0 12px rgba(0,0,0,.12);
+            }
+            .sidebar.terbuka { transform: translateX(0); }
+            .overlay {
+                display: block; position: fixed; inset: 0; z-index: 1035;
+                background: rgba(0,0,0,.35); opacity: 0; pointer-events: none;
+                transition: opacity .25s ease;
+            }
+            .overlay.terbuka { opacity: 1; pointer-events: auto; }
+            .konten { margin-left: 0; padding: 0 16px 28px; }
+            .header { flex-wrap: wrap; gap: 10px; padding: 14px 0; margin-bottom: 16px; }
+            .header h1 { font-size: 19px; }
+            .pengguna { font-size: 13px; }
+            button.keluar { margin-left: 8px; padding: 7px 12px; }
+            .ringkasan { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+            .kotak { padding: 13px; }
+            .kotak .nilai { font-size: 17px; word-break: break-word; }
+            .panel { padding: 14px; }
+            .baris-atas { flex-wrap: wrap; gap: 10px; }
+            .detail td:first-child { width: auto; }
+            table { min-width: 560px; }
+            .row > .col { flex: 0 0 50%; max-width: 50%; }
+            .btn, .tombol { min-height: 40px; }
+            input, select, textarea { font-size: 16px; }
+        }
+        @media (max-width: 400px) {
+            .ringkasan { grid-template-columns: 1fr 1fr; }
+            .kotak .nilai { font-size: 16px; }
+        }
     </style>
 </head>
 <body>
-    <aside class="sidebar">
+    
+    <div class="topbar-mobile">
+        <img src="{{ asset('images/logo-ika-tanjung.svg') }}" alt="Logo Toko Ika Tanjung">
+        <span class="nama-toko">Toko Ika Tanjung</span>
+        <button class="tombol-menu" type="button" id="tombolMenu" aria-label="Buka menu">Menu</button>
+    </div>
+    <div class="overlay" id="overlayMenu"></div>
+    <aside class="sidebar" id="sidebar">
         <img src="{{ asset('images/logo-ika-tanjung.svg') }}" alt="Logo Toko Ika Tanjung" style="width:170px;max-width:100%;height:auto;display:block;margin-bottom:6px">
         <div class="toko">Toko Ika Tanjung</div>
         <div class="sub">Desa Tanjung, Bajuin</div>
@@ -105,6 +168,21 @@
 
         @yield('isi')
     </main>
+
+<script>
+    (function () {
+        var sidebar = document.getElementById('sidebar');
+        var overlay = document.getElementById('overlayMenu');
+        var tombol = document.getElementById('tombolMenu');
+        function tutup() { sidebar.classList.remove('terbuka'); overlay.classList.remove('terbuka'); }
+        tombol.addEventListener('click', function () {
+            sidebar.classList.toggle('terbuka');
+            overlay.classList.toggle('terbuka');
+        });
+        overlay.addEventListener('click', tutup);
+        sidebar.querySelectorAll('a.menu').forEach(function (a) { a.addEventListener('click', tutup); });
+    })();
+</script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
