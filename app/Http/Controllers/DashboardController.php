@@ -9,7 +9,9 @@ use App\Models\Rule;
 use App\Models\Transaction;
 use App\Models\User;
 use App\Models\WhatsappNotification;
+use App\Services\ForwardChainingService;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
 
@@ -40,11 +42,62 @@ class DashboardController extends Controller
         ]);
     }
 
-    public function kasir(): View
+    public function kasir(Request $request, ForwardChainingService $forwardChaining): View
     {
+        $query = Transaction::with(['payments', 'conclusion'])
+            ->latest('tanggal_transaksi')
+            ->latest();
+
+        if ($request->filled('cari')) {
+            $cari = $request->string('cari');
+            $query->where(fn ($q) => $q
+                ->where('kode_transaksi', 'like', "%{$cari}%")
+                ->orWhere('nama_pelanggan', 'like', "%{$cari}%"));
+        }
+
+        if ($request->filled('status')) {
+            $query->where('status_pembayaran', $request->string('status'));
+        }
+
+        if ($request->filled('metode')) {
+            $metode = $request->string('metode')->toString();
+            if ($metode === 'bertahap') {
+                $query->has('payments', '>', 1);
+            } else {
+                $query->whereHas('payments', fn ($q) => $q->where('metode', $metode));
+            }
+        }
+
+        $transaksi = $query->take(10)->get()->each(function (Transaction $t) use ($forwardChaining) {
+            $hasil = $forwardChaining->tentukan(
+                (float) $t->total_transaksi,
+                $t->totalDibayar(),
+                $t->payments->count(),
+                $t->payments->last()?->metode,
+            );
+            $t->rule_kode = $hasil['rule'];
+            $t->kesimpulan_kode_hasil = $hasil['kesimpulan'];
+        });
+
+        $evaluasi = $transaksi->firstWhere('id', (int) $request->input('evaluasi'))
+            ?? $transaksi->firstWhere('status_pembayaran', '!=', 'lunas')
+            ?? $transaksi->first();
+
+        $pembayaranHariIni = Payment::whereDate('tanggal_pembayaran', today());
+        $belumLunas = Transaction::with('payments')
+            ->where('status_pembayaran', '!=', 'lunas')
+            ->get();
+
         return view('dashboard.kasir', [
-            'ringkasan' => $this->ringkasanKas(),
-            'transaksiTerbaru' => $this->transaksiTerbaru(),
+            'kasHariIni' => (float) (clone $pembayaranHariIni)->sum('jumlah_pembayaran'),
+            'jumlahPembayaranHariIni' => (clone $pembayaranHariIni)->count(),
+            'jumlahBelumLunas' => $belumLunas->count(),
+            'sisaPembayaran' => $belumLunas->sum(fn (Transaction $t) => $t->sisaPembayaran()),
+            'transaksi' => $transaksi,
+            'evaluasi' => $evaluasi,
+            'ruleEvaluasi' => $evaluasi
+                ? Rule::with('conclusion')->where('kode_rule', $evaluasi->rule_kode)->first()
+                : null,
         ]);
     }
 

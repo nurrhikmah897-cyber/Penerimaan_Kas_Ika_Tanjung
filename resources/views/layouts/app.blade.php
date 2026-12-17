@@ -59,7 +59,9 @@
         <div class="toko">Toko Ika Tanjung</div>
         <div class="sub">Desa Tanjung, Bajuin</div>
         @php $role = auth()->user()->role; @endphp
-        <a class="menu {{ request()->routeIs($role.'.dashboard') ? 'aktif' : '' }}" href="{{ route($role.'.dashboard') }}">Dashboard</a>
+        @if ($role !== 'kasir')
+            <a class="menu {{ request()->routeIs($role.'.dashboard') ? 'aktif' : '' }}" href="{{ route($role.'.dashboard') }}">Dashboard</a>
+        @endif
         @if ($role === 'admin')
             <a class="menu" href="#">Data Pengguna</a>
             <div style="color:#888;font-size:12px;margin:16px 10px 6px">Knowledge Base</div>
@@ -68,7 +70,7 @@
             <a class="menu" href="#" style="padding-left:22px">Hasil Akhir</a>
             <a class="menu" href="#" style="margin-top:10px">Data Transaksi</a>
         @elseif ($role === 'kasir')
-            <a class="menu {{ request()->routeIs('kasir.transactions.index') ? 'aktif' : '' }}" href="{{ route('kasir.transactions.index') }}">Data Transaksi</a>
+            <a class="menu {{ request()->routeIs('kasir.dashboard') ? 'aktif' : '' }}" href="{{ route('kasir.dashboard') }}">Transaksi &amp; Pembayaran</a>
             <a class="menu {{ request()->routeIs('kasir.transactions.create') ? 'aktif' : '' }}" href="{{ route('kasir.transactions.create') }}">Tambah Transaksi</a>
             <a class="menu {{ request()->routeIs('kasir.payments.index') ? 'aktif' : '' }}" href="{{ route('kasir.payments.index') }}">Riwayat Pembayaran</a>
         @else
