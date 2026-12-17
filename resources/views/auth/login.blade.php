@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Masuk - Penerimaan Kas Ika Tanjung</title>
+    <link rel="icon" href="{{ asset('images/logo-ika-tanjung.svg') }}">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
@@ -36,6 +37,7 @@
         <div class="row g-0">
             <section class="col-md-6 panel-kiri">
                 <div class="atas">Desa Tanjung, Bajuin, Tanah Laut</div>
+                <div style="background:#fff;border-radius:10px;padding:14px 18px;width:fit-content;margin-top:26px"><img src="{{ asset('images/logo-ika-tanjung.svg') }}" alt="Logo Toko Ika Tanjung" style="width:230px;max-width:100%;height:auto;display:block"></div>
                 <div class="tengah">
                     <div class="kecil">Sistem Penerimaan Kas</div>
                     <h1>Toko Ika Tanjung</h1>

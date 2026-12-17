@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('judul', 'Dashboard') - Penerimaan Kas Ika Tanjung</title>
+    <link rel="icon" href="{{ asset('images/logo-ika-tanjung.svg') }}">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
@@ -54,6 +55,7 @@
 </head>
 <body>
     <aside class="sidebar">
+        <img src="{{ asset('images/logo-ika-tanjung.svg') }}" alt="Logo Toko Ika Tanjung" style="width:170px;max-width:100%;height:auto;display:block;margin-bottom:6px">
         <div class="toko">Toko Ika Tanjung</div>
         <div class="sub">Desa Tanjung, Bajuin</div>
         @php $role = auth()->user()->role; @endphp
