@@ -8,6 +8,7 @@ use App\Models\Payment;
 use App\Models\Rule;
 use App\Models\Transaction;
 use App\Models\User;
+use App\Models\WhatsappNotification;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
@@ -49,9 +50,35 @@ class DashboardController extends Controller
 
     public function pemilik(): View
     {
+        $belumLunas = Transaction::with('payments')
+            ->where('status_pembayaran', '!=', 'lunas')
+            ->latest('tanggal_transaksi')
+            ->latest()
+            ->get();
+
         return view('dashboard.pemilik', [
-            'ringkasan' => $this->ringkasanKas(),
-            'transaksiTerbaru' => $this->transaksiTerbaru(),
+            'ringkasan' => [
+                'Kas Masuk Hari Ini' => 'Rp'.number_format(
+                    Payment::whereDate('tanggal_pembayaran', today())->sum('jumlah_pembayaran'),
+                    0, ',', '.'
+                ),
+                'Kas Masuk Bulan Ini' => 'Rp'.number_format(
+                    Payment::whereMonth('tanggal_pembayaran', today()->month)
+                        ->whereYear('tanggal_pembayaran', today()->year)
+                        ->sum('jumlah_pembayaran'),
+                    0, ',', '.'
+                ),
+                'Transaksi Belum Lunas' => $belumLunas->count(),
+                'Total Sisa Pembayaran' => 'Rp'.number_format(
+                    $belumLunas->sum(fn (Transaction $t) => $t->sisaPembayaran()),
+                    0, ',', '.'
+                ),
+            ],
+            'transaksiBersisa' => $belumLunas->take(5),
+            'notifikasiTerakhir' => WhatsappNotification::with('transaction')
+                ->latest()
+                ->take(3)
+                ->get(),
         ]);
     }
 
