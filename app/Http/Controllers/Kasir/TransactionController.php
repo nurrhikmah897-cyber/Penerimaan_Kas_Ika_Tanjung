@@ -7,6 +7,7 @@ use App\Models\Fact;
 use App\Models\Rule;
 use App\Models\Transaction;
 use App\Services\ForwardChainingService;
+use App\Services\WhatsappNotificationService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -17,7 +18,10 @@ use Illuminate\View\View;
 
 class TransactionController extends Controller
 {
-    public function __construct(private ForwardChainingService $forwardChaining)
+    public function __construct(
+        private ForwardChainingService $forwardChaining,
+        private WhatsappNotificationService $whatsapp,
+    )
     {
     }
 
@@ -101,6 +105,8 @@ class TransactionController extends Controller
             return $transaction;
         });
 
+        $this->whatsapp->kirimUntukTransaksi($transaction->fresh());
+
         return redirect()
             ->route('kasir.transactions.show', $transaction)
             ->with('sukses', 'Transaksi berhasil disimpan.');
@@ -183,6 +189,8 @@ class TransactionController extends Controller
 
             $this->forwardChaining->terapkan($transaction->fresh());
         });
+
+        $this->whatsapp->kirimUntukTransaksi($transaction->fresh());
 
         return back()->with('sukses', 'Pembayaran berhasil disimpan.');
     }

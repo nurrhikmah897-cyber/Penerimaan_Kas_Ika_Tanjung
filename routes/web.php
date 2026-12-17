@@ -7,6 +7,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Kasir\PaymentController;
 use App\Http\Controllers\Kasir\TransactionController;
+use App\Http\Controllers\Pemilik\PemilikController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -62,5 +63,15 @@ Route::middleware('auth')->group(function () {
 
     Route::middleware('role:pemilik')->group(function () {
         Route::get('/pemilik/dashboard', [DashboardController::class, 'pemilik'])->name('pemilik.dashboard');
+        Route::get('/pemilik/transactions', [PemilikController::class, 'transactions'])
+            ->name('pemilik.transactions.index');
+        Route::get('/pemilik/transactions/{transaction}', [PemilikController::class, 'showTransaction'])
+            ->name('pemilik.transactions.show');
+        Route::get('/pemilik/laporan', [PemilikController::class, 'report'])
+            ->name('pemilik.report');
+        Route::get('/pemilik/notifikasi-whatsapp', [PemilikController::class, 'notifications'])
+            ->name('pemilik.notifications');
+        Route::post('/pemilik/notifikasi-whatsapp/{notification}/kirim-ulang', [PemilikController::class, 'resendNotification'])
+            ->name('pemilik.notifications.resend');
     });
 });

@@ -74,9 +74,9 @@
             <a class="menu {{ request()->routeIs('kasir.transactions.create') ? 'aktif' : '' }}" href="{{ route('kasir.transactions.create') }}">Tambah Transaksi</a>
             <a class="menu {{ request()->routeIs('kasir.payments.index') ? 'aktif' : '' }}" href="{{ route('kasir.payments.index') }}">Riwayat Pembayaran</a>
         @else
-            <a class="menu" href="#">Data Transaksi</a>
-            <a class="menu" href="#">Laporan Penerimaan Kas</a>
-            <a class="menu" href="#">Notifikasi WhatsApp</a>
+            <a class="menu {{ request()->routeIs('pemilik.transactions.*') ? 'aktif' : '' }}" href="{{ route('pemilik.transactions.index') }}">Data Transaksi</a>
+            <a class="menu {{ request()->routeIs('pemilik.report') ? 'aktif' : '' }}" href="{{ route('pemilik.report') }}">Laporan Penerimaan Kas</a>
+            <a class="menu {{ request()->routeIs('pemilik.notifications*') ? 'aktif' : '' }}" href="{{ route('pemilik.notifications') }}">Notifikasi WhatsApp</a>
         @endif
         <div style="position:absolute;bottom:18px;left:16px;color:#888;font-size:12px">Kab. Tanah Laut, Kalsel</div>
     </aside>
