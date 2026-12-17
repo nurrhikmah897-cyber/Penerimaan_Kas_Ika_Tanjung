@@ -68,7 +68,7 @@
             <a class="menu {{ request()->routeIs('admin.knowledge-base.facts') ? 'aktif' : '' }}" href="{{ route('admin.knowledge-base.facts') }}" style="padding-left:22px">Fakta</a>
             <a class="menu {{ request()->routeIs('admin.knowledge-base.rules*') ? 'aktif' : '' }}" href="{{ route('admin.knowledge-base.rules') }}" style="padding-left:22px">Rule IF-THEN</a>
             <a class="menu {{ request()->routeIs('admin.knowledge-base.conclusions') ? 'aktif' : '' }}" href="{{ route('admin.knowledge-base.conclusions') }}" style="padding-left:22px">Hasil Akhir</a>
-            <a class="menu" href="#" style="margin-top:10px">Data Transaksi</a>
+            <a class="menu {{ request()->routeIs('admin.transactions.*') ? 'aktif' : '' }}" href="{{ route('admin.transactions.index') }}" style="margin-top:10px">Data Transaksi</a>
         @elseif ($role === 'kasir')
             <a class="menu {{ request()->routeIs('kasir.dashboard') ? 'aktif' : '' }}" href="{{ route('kasir.dashboard') }}">Transaksi &amp; Pembayaran</a>
             <a class="menu {{ request()->routeIs('kasir.transactions.create') ? 'aktif' : '' }}" href="{{ route('kasir.transactions.create') }}">Tambah Transaksi</a>

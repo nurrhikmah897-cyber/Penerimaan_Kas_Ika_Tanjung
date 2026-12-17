@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\KnowledgeBaseController;
+use App\Http\Controllers\Admin\TransactionController as AdminTransactionController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
@@ -26,6 +27,10 @@ Route::middleware('auth')->group(function () {
 
     Route::middleware('role:admin')->group(function () {
         Route::get('/admin/dashboard', [DashboardController::class, 'admin'])->name('admin.dashboard');
+        Route::get('/admin/transactions', [AdminTransactionController::class, 'index'])
+            ->name('admin.transactions.index');
+        Route::get('/admin/transactions/{transaction}', [AdminTransactionController::class, 'show'])
+            ->name('admin.transactions.show');
         Route::resource('/admin/users', UserController::class)
             ->names('admin.users')
             ->except(['show']);
