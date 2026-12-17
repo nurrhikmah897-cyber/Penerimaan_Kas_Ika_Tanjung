@@ -3,45 +3,92 @@
 @section('judul', 'Data Transaksi')
 
 @section('isi')
-    <div class="baris-atas">
-        <form method="GET" class="filter" style="margin:0">
-            <input type="text" name="cari" value="{{ request('cari') }}" placeholder="Cari no. transaksi atau nama pelanggan" style="width:300px">
-            <select name="kondisi">
-                <option value="">Semua Kondisi</option>
-                <option value="belum_bayar" @selected(request('kondisi') === 'belum_bayar')>Belum Bayar</option>
-                <option value="pembayaran_sebagian" @selected(request('kondisi') === 'pembayaran_sebagian')>Pembayaran Sebagian</option>
-                <option value="lunas" @selected(request('kondisi') === 'lunas')>Lunas</option>
+    @php
+        $labelStatus = ['belum_bayar' => 'Belum Bayar', 'pembayaran_sebagian' => 'Pembayaran Sebagian', 'lunas' => 'Lunas'];
+        $labelMetode = ['tunai' => 'Tunai', 'transfer' => 'Transfer', 'qris' => 'QRIS'];
+    @endphp
+
+    <form method="GET" action="{{ route('kasir.transactions.index') }}" class="row g-2 mb-3 align-items-center">
+        <div class="col-md-4">
+            <input class="form-control" type="search" name="cari" value="{{ request('cari') }}"
+                   placeholder="Cari no. transaksi atau nama pelanggan...">
+        </div>
+        <div class="col-md-2">
+            <select class="form-select" name="kondisi" onchange="this.form.submit()">
+                <option value="">Semua</option>
+                @foreach ($labelStatus as $nilai => $label)
+                    <option value="{{ $nilai }}" @selected(request('kondisi') === $nilai)>{{ $label }}</option>
+                @endforeach
             </select>
-            <button class="tombol putih" type="submit">Tampilkan</button>
-        </form>
-        <a class="tombol" href="{{ route('kasir.transactions.create') }}">+ Tambah Transaksi</a>
+        </div>
+        <div class="col-md-2">
+            <select class="form-select" name="metode" onchange="this.form.submit()">
+                <option value="">Semua</option>
+                @foreach ($labelMetode as $nilai => $label)
+                    <option value="{{ $nilai }}" @selected(request('metode') === $nilai)>{{ $label }}</option>
+                @endforeach
+            </select>
+        </div>
+        <div class="col-md-2">
+            <input class="form-control" type="date" name="tanggal" value="{{ request('tanggal') }}"
+                   onchange="this.form.submit()">
+        </div>
+        <div class="col-md-2 text-end">
+            <a class="btn text-white fw-semibold" style="background:#116B45" href="{{ route('kasir.transactions.create') }}">+ Tambah Transaksi</a>
+        </div>
+    </form>
+
+    <div class="card mb-3" style="border-color:#E3E0D8;border-radius:8px">
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Tanggal</th><th>No. Transaksi</th><th>Pelanggan</th>
+                        <th class="text-end">Total Transaksi</th><th class="text-end">Total Dibayar</th>
+                        <th class="text-end">Sisa</th><th>Metode Terakhir</th><th>Kondisi</th><th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse ($transactions as $t)
+                        <tr>
+                            <td>{{ $t->tanggal_transaksi->format('d/m/Y') }}</td>
+                            <td>{{ $t->kode_transaksi }}</td>
+                            <td>{{ $t->nama_pelanggan }}</td>
+                            <td class="text-end">Rp{{ number_format($t->total_transaksi, 0, ',', '.') }}</td>
+                            <td class="text-end">Rp{{ number_format($t->totalDibayar(), 0, ',', '.') }}</td>
+                            <td class="text-end">Rp{{ number_format($t->sisaPembayaran(), 0, ',', '.') }}</td>
+                            <td>
+                                @if ($t->payments->last())
+                                    <span class="badge" style="background:#F1EFE9;color:#555;border:1px solid #E3E0D8">{{ $labelMetode[$t->payments->last()->metode] }}</span>
+                                @else
+                                    <span class="text-muted">&mdash;</span>
+                                @endif
+                            </td>
+                            <td><span class="badge {{ $t->status_pembayaran }}">{{ $labelStatus[$t->status_pembayaran] }}</span></td>
+                            <td class="text-nowrap">
+                                <a href="{{ route('kasir.transactions.show', $t) }}">Lihat</a>
+                                <a class="ms-2" href="{{ route('kasir.transactions.edit', $t) }}">Ubah</a>
+                                <form method="POST" action="{{ route('kasir.transactions.destroy', $t) }}" class="d-inline"
+                                      onsubmit="return confirm('Hapus transaksi {{ $t->kode_transaksi }}?')">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="btn btn-link btn-sm p-0 ms-2" style="color:#9C3A2B">Hapus</button>
+                                </form>
+                            </td>
+                        </tr>
+                    @empty
+                        <tr><td colspan="9" class="text-muted">Tidak ada transaksi yang cocok.</td></tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
     </div>
 
-    <div class="panel">
-        <table>
-            <tr>
-                <th>Tanggal</th><th>No. Transaksi</th><th>Pelanggan</th>
-                <th class="kanan">Total</th><th class="kanan">Dibayar</th><th class="kanan">Sisa</th>
-                <th>Kondisi</th><th>Aksi</th>
-            </tr>
-            @forelse ($transactions as $transaction)
-                <tr>
-                    <td>{{ $transaction->tanggal_transaksi->format('d-m-Y') }}</td>
-                    <td>{{ $transaction->kode_transaksi }}</td>
-                    <td>{{ $transaction->nama_pelanggan }}</td>
-                    <td class="kanan">Rp{{ number_format($transaction->total_transaksi, 0, ',', '.') }}</td>
-                    <td class="kanan">Rp{{ number_format($transaction->totalDibayar(), 0, ',', '.') }}</td>
-                    <td class="kanan">Rp{{ number_format($transaction->sisaPembayaran(), 0, ',', '.') }}</td>
-                    <td><span class="badge {{ $transaction->status_pembayaran }}">{{ ['belum_bayar' => 'Belum Bayar', 'pembayaran_sebagian' => 'Pembayaran Sebagian', 'lunas' => 'Lunas'][$transaction->status_pembayaran] }}</span></td>
-                    <td>
-                        <a href="{{ route('kasir.transactions.show', $transaction) }}">Lihat</a>
-                        &nbsp;<a href="{{ route('kasir.transactions.edit', $transaction) }}">Ubah</a>
-                    </td>
-                </tr>
-            @empty
-                <tr><td colspan="8" class="kosong">Belum ada transaksi.</td></tr>
-            @endforelse
-        </table>
-        <div style="margin-top:14px">{{ $transactions->links() }}</div>
+    <div class="d-flex justify-content-between align-items-center">
+        <span class="small text-muted">
+            Menampilkan {{ $transactions->firstItem() ?? 0 }}&ndash;{{ $transactions->lastItem() ?? 0 }}
+            dari {{ $transactions->total() }} transaksi
+        </span>
+        <span>{{ $transactions->links() }}</span>
     </div>
 @endsection

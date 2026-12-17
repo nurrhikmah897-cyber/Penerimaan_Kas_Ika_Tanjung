@@ -39,6 +39,14 @@ class TransactionController extends Controller
             $query->where('status_pembayaran', $request->kondisi);
         }
 
+        if ($request->filled('metode')) {
+            $query->whereHas('payments', fn ($q) => $q->where('metode', $request->metode));
+        }
+
+        if ($request->filled('tanggal')) {
+            $query->whereDate('tanggal_transaksi', $request->tanggal);
+        }
+
         return view('kasir.transactions.index', [
             'transactions' => $query->paginate(10)->withQueryString(),
         ]);
