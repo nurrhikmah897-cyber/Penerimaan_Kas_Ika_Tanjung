@@ -113,13 +113,11 @@
     
     <div class="topbar-mobile">
         <img src="{{ asset('images/logo-ika-tanjung.svg') }}" alt="Logo Toko Ika Tanjung">
-        <span class="nama-toko">Toko Ika Tanjung</span>
         <button class="tombol-menu" type="button" id="tombolMenu" aria-label="Buka menu">Menu</button>
     </div>
     <div class="overlay" id="overlayMenu"></div>
     <aside class="sidebar" id="sidebar">
         <img src="{{ asset('images/logo-ika-tanjung.svg') }}" alt="Logo Toko Ika Tanjung" style="width:170px;max-width:100%;height:auto;display:block;margin-bottom:6px">
-        <div class="toko">Toko Ika Tanjung</div>
         <div class="sub">Desa Tanjung, Bajuin</div>
         @php $role = auth()->user()->role; @endphp
         @if ($role !== 'kasir')
@@ -148,7 +146,7 @@
         <div class="header">
             <h1>@yield('judul', 'Dashboard')</h1>
             <div>
-                <span class="pengguna">{{ auth()->user()->name }} <span class="badge" style="background:#F1EFE9;color:#555;border:1px solid #E3E0D8">{{ ucfirst(auth()->user()->role) }}</span></span>
+                <span class="pengguna">{{ auth()->user()->name }}</span>
                 <form method="POST" action="{{ route('logout') }}" style="display:inline">
                     @csrf
                     <button class="keluar" type="submit">Keluar</button>
